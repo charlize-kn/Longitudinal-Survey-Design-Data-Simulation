@@ -1,0 +1,658 @@
+---
+title: "Assessing the Impact of STEMBuddies on High School Students"
+author: "A1 GROUP NUMBER 122: Charlize Nancoo"
+subtitle: "STA304 - Fall 2025 - Assignment 1"
+format: pdf
+editor: visual
+---
+
+```{r, include = FALSE}
+
+# Here you can load in and clean the data (you may need to do the cleaning in a separate R script - this is up to you). 
+library(tidyverse)
+
+
+# You may need additional chunks, in case you want to include some of the cleaning output.
+
+install.packages("kableExtra") #AI was used for this
+library(kableExtra)
+
+
+
+```
+
+# 1 Introduction
+
+The goal of this survey is to assess the influence *STEMBuddies* has on high school students’ academic success. *STEMBuddies* offers a platform that is accessible to a diverse range of students, providing modern communication tools, interactive modules, and global accessibility to promote success in STEM education. This longitudinal cohort survey will collect data to evaluate the program’s effectiveness in supporting Canadian students academically and in developing essential skills for the significant transition that students face when moving from middle school to high school, and post-secondary education and career readiness \[7\].
+
+Using a longitudinal cohort design, this survey will track high school students who are enrolled in STEMBuddies over multiple points of time \[3\]. This method allows for the analysis of trends in academic performance, interests in STEM subjects, and interest in extracurricular activities. The insights gained will aim to assess how high school students' participation in *STEMBuddies* influences both their academic success and future readiness. The consequence in the success of this design relies on consistent participation and diverse responses; limited engagement may risk drawing inaccurate conclusions, which could hinder program improvements and ultimately impact student outcomes.
+
+# 2 Survey Showcasing
+
+## 2.1 Survey Description
+
+Here is a link to the survey: <https://forms.gle/uc7BbWriQok6YxwU7>
+
+The survey consists of 10 questions, where 5 questions require a singular multiple choice response (*Type A*), 4 questions require at least one answer (*Type B*), and the final question requires a rating (*Type C*). *Type A* questions (also known as demographic questions) will be used as categorical variables, which will allow us to group our data into subgroups. It is important to be subgroup data as it allows us to make more in depth analysis and discover underlying trends that could not be visualized otherwise. *Type B* questions (also known as assessment questions) will be used as discrete variables, which will be used to measure the students' interests in STEM courses and if the provided studying techniques have a positive influence on their overall academic life. This way, *STEMBuddies* can learn which techniques are most commonly used based on a course-by-course basis. Finally, *Type C* questions uses a rating scale to gather direct feedback from students on their personal experience with *STEMBuddies*. This allows for results to be examined and directly quantifiable.
+
+## 2.2 Testing My Survey
+
+\[1\] A survey can be tested by checking for typos/ambiguities, enhancement to improve clarity, and checking that respondent answers matches result expectations. The survey has been grammatically checked by 3, unnamed participants outside of the survey population, and verified that questions contain options related to the study. One option that appeared to be counterproductive is the "Other" option. If this is selected a lot, it is highly suggested that survey category options should be expanded. One of the key goals in this survey is to determine not only if *STEMBuddies* lead their high school students to success in STEM fields, but if expansion is necessary to the target audience, hence the need for this variable.
+
+In this survey, there are 2/10 questions that include this option. These are in relation to studying techniques and post-secondary exploration. The reason these 2 have been specifically selected to include this option is because *STEMBuddies* handbook details a large selection of studying techniques and a detailed explanation on post-secondary career paths. In the event that either of these options have a large proportion of the "Other" option selected, it could indicate that module interaction or studying techniques are not working as intended, therefore an altercation may be required.
+
+## 2.3 Showcasing Relevant Question(s)
+
+In this report, 4/10 of the questions will be showcased, where one question contains a "None of the Above" option (Q3) to maintain variety in responses. These questions are:
+
+*1) What grade are you in? (Type A Question)*
+
+This question allows the researcher to determine the age of the student, allowing for a more critical analysis. For this question, there will be 1 variable: `grade_year`.
+
+\
+*2) Please select all topics you are interested in from the list below. (Type B)*
+
+This question will determine if *STEMBuddies* influences course choices in their students. Using the question above, it will become evident as grade increases, if topic interest decreases, maintains, or increases. For this question, there will be 9 variables: `Biology`, `Chemistry`, `Computer_Science`, `Data_Science`, `Environmental_Science`, `Mathematics`, `Physics`, `Psychology`, and `Sociology`. Each variable will be treated as an indicator variable; variables will contain values of "0"s and "1"s, where 0 indicates the student did not select this option for this question, whereas 1 indicates the student did select this option.
+
+\
+*3) Do you participate in extracurricular activities? Please select all that apply. (Type B)*
+
+This question will determine if *STEMBuddies* influences specific extracurricular activities, and if these activities defer by the grade of the student. If "None of the Above" is selected at a higher rate than expected, this could indicate a larger variety of module interaction may be needed. Since this question has 8 options in total, the rate should be no more than 1/8 of the time. For this question, there will be 7 variables: `Com_Service`, `Comp_Based`, `Hobbies`, `Interest_Based`, `Leader_Based`, `PT_Job`, and `Summer_Program`. Similarly to question 2, each variable is treated as an indicator variable. In section 3, data cleaning will be discussed, and will display how "None of the Above" is taken into consideration.
+
+\
+*4) On a scale from 1-5, how much has STEMBuddies positively influenced your high school academic career? (Type C)*
+
+This question allows for the student to directly interact with the survey and leave a true review of their experience with *STEMBuddies* in an organized manner. Since this is a survey, in depth responses as to why this "rating" was selected can be seen as a draw back as there is no specific way to know what can be improved, however, due to the nature of survey data collection, this is not a question we can directly answer. For this question, there will be 1 variable: `rating`.
+
+# 3 Procedure
+
+## 3.1 Proposed Sampling Procedure
+
+For the purposes of this data simulation, a range of variables have been selected to determine whether STEMBuddies is effectively supporting students. The main question to be answered is: has *STEMBuddies* influenced a high school student's academic career, subject interest, and extracurricular activity interest? The study population includes all students enrolled in STEMBuddies, while the sampling frame consists of those who have completed the survey. It is recommended that the survey be distributed using the program’s primary communication method. To optimize improvements, this survey will be conducted as a longitudinal study over several years. \[5\] Ideally, it would be administered every four months for five years; however, school-related events may interfere with timing and affect the validity and reliability of results.
+
+Ensuring that survey questions are both valid and reliable is essential. Validity measures how accurately a question reflects the concept of interest (i.e., STEMBuddies' influence), while reliability reflects the consistency of responses. \[6\] Ruel explains, "if a survey question does not validly or reliably measure the concept of interest, then the concept is measured with error. The greater the measurement error, the less likely the survey question is to reflect the concept of interest and the less likely that the research question can be answered." Surveys inherently introduce bias, resulting in unavoidable error. To minimize this, a simple random sampling method without replacement will be used. This way, we can employ probability-based methods, minimizing bias, and ensuring optimal results.
+
+## 3.2 Simulation
+
+How do we know we have collected enough survey responses? As mentioned in the previous section, validity must be tested, hence, a necessary sample size is required. For the purposes of this study, let *n* be our sample size. \[6\] "In general, a sample size of 200 ought to be large enough to capture most effects," therefore for this study, set *n = 200*. This way, it would be clearly evident if *STEMBuddies* has a negative OR a positive effect on high school students. This also implies that our minimum sampling frame size should also be *N = 200*. For the purposes of this study, the raw data set contains *N = 500* observations data frame `sim_data`, in one surveying period. Our sampling data will select *n = 200* observations the sampling frame using simple random sampling without replacement. This method will be discussed in section 4.
+
+```{r, include = FALSE}
+
+# Simulated Data
+N <- 500 
+n <- 200
+
+set.seed(17)
+
+
+Biology <- sample(x = c(0,1), size = N, replace = T)
+
+Chemistry <- sample(x = c(0,1), size = N, replace = T)
+
+Computer_Science <- sample(x = c(0,1), size = N, replace = T)
+
+Data_Science <- sample(x = c(0,1), size = N, replace = T)
+
+Environmental_Science <- sample(x = c(0,1), size = N, replace = T)
+
+Mathematics <- sample(x = c(0,1), size = N, replace = T)
+
+Physics <- sample(x = c(0,1), size = N, replace = T)
+
+Psychology <- sample(x = c(0,1), size = N, replace = T)
+
+Sociology <- sample(x = c(0,1), size = N, replace = T)
+
+
+Com_Service <- sample(x = c(0,1), size = N, replace = T)
+
+Comp_Based <- sample(x = c(0,1), size = N, replace = T)
+
+Hobbies <- sample(x = c(0,1), size = N, replace = T)
+
+Interest_Based <- sample(x = c(0,1), size = N, replace = T)
+
+Leader_Based <- sample(x = c(0,1), size = N, replace = T)
+
+PT_Job <- sample(x = c(0,1), size = N, replace = T)
+
+Summer_Program <- sample(x = c(0,1), size = N, replace = T)
+
+
+
+grade_year <- factor(sample(x = c("Grade 9", "Grade 10", "Grade 11", "Grade 12+"),
+                            size = N, replace = TRUE),
+                     levels = c("Grade 9", "Grade 10", 
+                                "Grade 11", "Grade 12+"))
+
+
+rating <- sample(x = c(1:5), size = N, replace = T)
+
+
+
+#sample frame data  
+sim_data <- tibble(grade_year,Biology, Chemistry, Computer_Science, 
+                   Data_Science, Environmental_Science, Mathematics,
+                   Physics, Sociology,
+                   Com_Service, Comp_Based, Hobbies, Interest_Based,
+                   Leader_Based, PT_Job,Summer_Program, rating)
+
+```
+
+# 4 Data
+
+To clean the data and make analysis on the observations, the courses and extracurricular activities an individual student is interested will be condensed into 2 individual observations called `subject_count` and `activity_count` and these will be stored into `sim_data_clean`. This way, researchers can quantify a student's interest in STEM courses and extracurricular activities. Finally, the data will be organized into a neat fashion, removing all indicator variables, and allow for easy-readability in `sim_data_final` - the final generalized data set. This will include: `grade_year`, `subject_count`, `activity_count`, and `rating`. This allows the researcher to focus on the results to the main question proposed above in section 3.1
+
+```{r, include = FALSE}
+
+# Cleanded Data for generalized df
+
+# subject_count are for STEM subjects and activity_count are extracurriculars 
+# when activity_count is 0, this means the student selected "none of the above" in survey
+
+sim_data_clean <- sim_data %>% 
+  mutate(subject_count = rowSums(select(sim_data, Biology, Chemistry,
+                                        Computer_Science, Data_Science,
+                                        Environmental_Science,Mathematics, 
+                                        Physics, Sociology), na.rm = T),
+         activity_count = rowSums(select(sim_data, Com_Service,Comp_Based, 
+                                         Hobbies, Interest_Based, 
+                                         Leader_Based, PT_Job,Summer_Program),
+                                  na.rm = T))
+
+#sample selecttion:
+
+set.seed(17)
+
+sim_data_final <- tibble(
+  grade_year = sample(sim_data_clean$grade_year, size = n, replace = F),
+  subject_count = sample(sim_data_clean$subject_count, size = n, replace = F),
+  activity_count = sample(sim_data_clean$activity_count, size = n, replace = F),
+  rating = sample(sim_data_clean$rating, size = n, replace = F)
+)
+
+ 
+       
+
+```
+
+The final step of data-cleaning is creating sub-data (subsets of the generalized data set) to allow visualizations to be generated. There will be 3 visualizations. For simplicity, each sub-data set will be called `rating_grade`, `rating_subject`, and `rating_activity`, so it is clear which variables are contained in each. The main bar graphs will use the student count per sub-data graph, and each bar graph will contain a line to model `rating` to see how the rating is effected per bar.
+
+```{r, echo = FALSE}
+
+#subframe cleaning
+
+rating_grade <- sim_data_final %>%
+  group_by(grade_year) %>%
+  summarise(count = n(),
+            mean = mean(rating),
+            .groups = 'drop') %>%
+  ungroup() #used so that df1 is not grouped by future_plan
+
+rating_subject <- sim_data_final %>%
+  group_by(subject_count) %>%
+  summarise(count = n(),
+            mean = mean(rating),
+            .groups = 'drop') %>%
+  ungroup() #used so that df2 is not grouped by future_plan
+
+rating_activity <- sim_data_final %>%
+  group_by(activity_count) %>%
+  summarise(count = n(),
+            mean = mean(rating),
+            .groups = 'drop') %>%
+  ungroup() #used so that df3 is not grouped by future_plan
+```
+
+```{r, echo = FALSE}
+
+#plot 1
+ 
+
+plot_1 <- ggplot(sim_data_final, aes(x = grade_year)) +
+  
+  geom_bar(aes(fill = grade_year), position = "dodge", stat = "count") +
+  
+  geom_line(data = rating_grade,
+            aes(y = ((mean/max(mean)) * max(count)), #acts as a "fake scale"
+                group = 1),
+                color = "gray27",
+                linewidth = 1) +
+  
+  geom_point(data = rating_grade,
+             aes(y = ((mean/max(mean)) * max(count))), #acts as a "fake scale"
+             color = "black", size = 2) +
+  
+  labs(title = "Figure 1: High School Students' STEMBuddies Experience Based
+                On Grade Year",
+       y = "Student Count",
+       x = "Grade Year"
+       ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 65, hjust = 1), #Used AI to help here
+        legend.position = "none"
+)
+```
+
+```{r, echo = FALSE}
+
+#plot 2
+
+plot_2 <- ggplot(sim_data_final, aes(x = factor(subject_count))) +
+  
+  geom_bar(aes(fill = subject_count), position = "dodge", stat = "count") +
+  
+  geom_line(data = rating_subject,
+            aes(y =((mean/max(mean)) * max(count)),
+                group = 1),
+                color = "gray27", 
+                linewidth = 1) +
+  
+  geom_point(data = rating_subject,
+             aes(y = ((mean/max(mean)) * max(count))),
+                 color = "black", 
+                 size = 2) +
+  
+  labs(title = "Figure 2: High School Students' STEMBuddies Experience Based
+                On The Number Of STEM Courses They Are Interested In",
+       y = "Student Count",
+       x = "# of STEM Subjects Students Are Interested In"
+       ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 1),#Used AI to help here
+        legend.position = "none"
+)
+```
+
+```{r, echo = FALSE}
+
+#plot 3
+
+plot_3 <- ggplot(sim_data_final, aes(x = factor(activity_count))) +
+  
+  geom_bar(aes(fill = activity_count), position = "dodge", stat = "count") +
+  
+  geom_line(data = rating_activity,
+            aes(y =((mean/max(mean)) * max(count)),
+                group = 1),
+                color = "gray27", 
+                linewidth = 1) +
+  
+  geom_point(data = rating_activity,
+             aes(y = ((mean/max(mean)) * max(count))),
+                 color = "black", 
+                 size = 2) +
+  
+  labs(title = "Figure 3: High School Students' STEMBuddies Experience Based
+                On The Number Of Extracurricular Activities
+                They Are Interested In",
+       y = "Student Count",
+       x = " # of Extracurriculars Students Are Interested In"
+       ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 0, hjust = 1), #Used AI to help here
+        legend.position = "none"
+)
+```
+
+```{r, echo = FALSE, fig.width= 6, fig.height= 3}
+#r-studio was bugging when I made these plots, so I decided to store them and print them here. #AI was used in editng {fig.width and height} in this code block and the following code block for my plots. 
+
+print(plot_1)
+```
+
+```{r, echo = FALSE, fig.width= 6, fig.height= 2.5}
+print(plot_2)
+print(plot_3)
+```
+
+# 5 Methods
+
+As previously mentioned, our sample *n = 200* will be selected using a simple random sampling technique, without replacement. \[2\] This process involves selecting a sample from a sampling frame, where each item in the sample has equal probability of being selected. In addition to this, following sample statistic formulas for this method are provided:
+
+$$ 
+Let\ i \in [1, n].\ Then: \\P[y_i] = \frac{1}{\binom{N}{n}}, \quad \bar{y} = \frac{1}{n} \sum_{i=1}^{n} y_i, \quad s_y^2 = \frac{1}{n - 1} \sum_{i=1}^{n} (y_i - \bar{y})^2 \\ 
+$$
+
+$$
+where\ N \ is\ the\ sampling\ frame\ size\ and\  n \ is\ the \ sample\ size.
+$$
+
+Additionally, the confidence interval (CI) in simple random sampling for is:
+
+$$
+\bar{y} \pm z_{\alpha/2} \cdot \sqrt{ \frac{s_y^2}{n} \left(1 - \frac{n}{N} \right) }\\ $$
+
+$$
+where:\ \bar{y}: sample\ mean, \ z_{\alpha/2}:critical\ value,\ s_y^2: sample\ variance,\ and \\ \frac{n}{N}:finite\ population\ correction. 
+$$
+
+\[4\] A confidence interval is, "a range of values that will likely contain a population parameter that is unknown. Analysts often use confidence level values of 95% or 99% when calculating confidence intervals." Recall: the data will always be samples, therefore we need to demonstrate how accurate our sample parameter is to the true parameter. For the purposes of this report, we will conduct a 95% confidence interval. In the event we are able to increase *n* to be 1000+, then we could consider a 99% confidence interval. For this process, let's assume that the size of our sampling frame was *N = 500*.
+
+# 6 Results
+
+```{r, include = FALSE}
+# this block will contain general information for all CI below. 
+
+alpha <- 0.95
+
+z <- qnorm(1 - (1-alpha)/2)
+
+
+```
+
+```{r, include = FALSE}
+# 1: what is the overall rating for high school students
+
+overall_df <- sim_data_final %>%
+  summarise(
+    m = n(), 
+    
+    y_bar = mean(rating),
+    
+    s2 = var(rating),
+    
+    SE = sqrt((s2/n)*(1-n/N)),
+    
+    lower_bound = round(y_bar - z*SE,1),
+    
+    upper_bound = round(y_bar + z*SE,1)
+  )
+
+ci_1 <- overall_df %>% select(lower_bound, upper_bound)
+```
+
+```{r, include = FALSE}
+# 2: what is the rating for high school students based on grade
+
+grade_df <- sim_data_final %>%
+  group_by(grade_year) %>%
+  
+  summarise(
+    m = n(), 
+    
+    y_bar = mean(rating),
+    
+    s2 = var(rating),
+    
+    SE = sqrt((s2/n)*(1-n/N)),
+    
+    lower_bound = round(y_bar - z*SE,1),
+    
+    upper_bound = round(y_bar + z*SE,1)
+  )
+
+ci_2 <- grade_df %>% select(lower_bound, upper_bound)
+
+
+```
+
+```{r, include = FALSE}
+# 3: what is the rating for high school students based on # of interested STEM courses
+
+courses_df <- sim_data_final %>%
+  group_by(subject_count) %>%
+  
+  summarise(
+    m = n(),
+    
+    y_bar = mean(rating),
+    
+    s2 = var(rating),
+    
+    SE = sqrt((s2/n)*(1-n/N)),
+    
+    lower_bound = round(y_bar - z*SE,1),
+    
+    upper_bound = round(y_bar + z*SE,1)
+  )
+
+ci_3 <- courses_df %>% select(lower_bound, upper_bound)
+
+
+
+```
+
+```{r, include = FALSE}
+# 4: what is the rating for high school students based on # of extracurric. activities
+
+activities_df <- sim_data_final %>%
+  group_by(activity_count) %>%
+  
+  summarise(
+    m = n(),
+    
+    y_bar = mean(rating),
+    
+    s2 = var(rating),
+    
+    SE = sqrt((s2/n)*(1-n/N)),
+    
+    lower_bound = round(y_bar - z*SE,1),
+    
+    upper_bound = round(y_bar + z*SE,1)
+  )
+
+ci_4 <- activities_df %>% select(lower_bound, upper_bound)
+```
+
+```{r, echo = FALSE}
+
+#Used AI to help here
+
+# Create each data frame with generic column names
+overall <- data.frame(
+  Variable = "Overall",
+  Student_Count = 200,
+  CI = "(2.8, 3.1)"
+)
+
+grade <- data.frame(
+  Variable = c("Grade 9", "Grade 10", "Grade 11", "Grade 12+"),
+  Student_Count = c(56, 48, 48, 48),
+  CI = c("(2.6, 2.9)", "(3.0, 3.3)", "(2.8, 3.1)", "(2.6, 2.9)")
+)
+
+stem_courses <- data.frame(
+  Variable = paste0("# of STEM Courses Interests: ", 1:7),
+  Student_Count = c(6, 22, 35, 70, 40, 23, 4),
+  CI = c("(2.3, 2.7)", "(2.8, 3.1)", "(2.8, 3.1)", "(2.8, 3.1)", "(2.8, 3.2)", "(2.6, 2.9)", "(2.8, 3.2)")
+)
+
+extracurricular <- data.frame(
+  Variable = paste0("# of Extracurricular Activities: ", 0:7),
+  Student_Count = c(0, 8, 35, 66, 48, 31, 11, 1),
+  CI = c(NA, "(2.0, 2.3)", "(3.3, 3.3)", "(2.6, 2.9)", "(2.9, 3.2)", "(2.6, 2.9)", "(3.0, 3.4)", NA)
+)
+
+# Combine all tables
+table <- rbind(overall, grade, stem_courses, extracurricular)
+
+# Rename columns explicitly
+colnames(table) <- c("Variable", "Student Count", "95% confidence interval")
+```
+
+```{r, echo = FALSE}
+# Render table
+kable(table, caption = "STEMbuddies Ratings by Different Variables") %>%
+  column_spec(2, width = "3cm") %>%
+  column_spec(3, width = "4cm")
+
+```
+
+Let's discuss the general trends we see in Table 1. First, let's analyze the "NA" values seen below. There are two rows that have exactly 0 or 1 data point, and as a result, a confidence interval could not be formed. As previously mentioned in section 2, due to the nature of longitudinal surveys, there will be instances where data is missing, therefore informed results cannot be made. This is very good example of this characteristic in display. In this survey, we are unable to understand if *STEMBuddies* have affected high school students with 0 or 7 extracurricular activities.
+
+Next, let's discuss the actual ratings. We are 95% confident that high school students will rate their *STEMBuddies* experience between 2.8 and 3.1 stars out of 5 stars. This indicates that high school students believe that *STEMBuddies* moderately helped them succeed during their high school career. The quantification of "moderate" was selected because 3/5 stars on our rating survey question indicates *STEMBuddies'* support to high school students is where it is expected to be. Taking a look at the data in accordance to the number of STEM courses students are interested in, in general, it follows the same trend, therefore we can conclude that each high school student' experience with *STEMBuddies* does not have an impact on the number of STEM courses students are interested in. Lastly, the data in relation to the number of extracurricular activities and ratings appear to be the same, but there is a small difference. If high school students had 1 extracurricular, their experience with *STEMBuddies* was below the overall rating, whereas if high school students had 2 or 6, it was higher than the overall rating. In addition to this, we see that if students had 3-5 extracurricular activities, it falls relatively within the overall range. This can indicate that *STEMBuddies* have helped high school students balance their everyday lives with their academic life. Since this is categorized by a variable group and not the entire sample, we are unable to quantify this relationship.
+
+# 7 Generative AI Statement
+
+To simplify where exactly AI was used in my code, I have added a comment per line or code chunk. The explanation below will go into detail on why AI was used in these specific places.
+
+ChatGPT was used for 4 aestheic purposes in this report. The first use was to remove a legend. By my own preference, I like to set my aesthetics in geom_bar to be filled as the x-variable in question. As a result, a legend was displayed which I did not like, so ChatGPT was used to explore legend.position = "none". The second use was related to the names in plot_1; the full names of each grade in the x-axis was not being displayed, so ChatGPT was used to explore the axis.text.x = element_text() function. The third use was to generate a table in the PDF. Initially, I manually created a table using the tools in R-Studio, but this took up more space than intended in the final report. In order to compensate, I thought about if it were possible to create a table using code, and if so, will it take less space in the final report. ChatGPT introduced the kableExtra package to be able to use the kable() function. Additionally, it helped me create the code to generate the variables in the table, such as the paste0(), so this way I did not need to manually type out every row. The final use was changing the size of the graphs in the PDF. When I initially created my graphs, they appeared disfigured (which was strange since the should not be) so the use of {fig.width= \_\_, fig.height= \_\_} to fix this in the final report.
+
+# 8 Bibliography
+
+1.  Caetano, S. (2025). *Course Info + Intro* \[PowerPoint slide 27\]. <https://q.utoronto.ca/courses/404574/files/38890761?wrap=1>
+
+2.  Caetano, S. (2025). *Probability Based Sampling* \[PowerPoint slide 39\]. <https://q.utoronto.ca/courses/404574/files/38890761?wrap=1>
+
+3.  Fink, A. (2017). *How to conduct surveys : a step-by-step guide* (Sixth edition, pp. 23-24, 123-124.). SAGE Publications, Incorporated.
+
+4.  Hayes, A. (2025, May 6). *What is a confidence interval and how do you calculate it?*. Investopedia. <https://www.investopedia.com/terms/c/confidenceinterval.asp>
+
+5.  Makara, K., & Karabenick, S., (2017). L*ongitudinal high school research revealed: Using surveys to assess student motivation and social networks. In Sage Research Methods Cases Part 2* (pp. 2, 8). SAGE Publications, Ltd., <https://doi.org/10.4135/9781473977747>
+
+6.  Ruel, E. E. (2019). *100 questions (and answers) about survey research* (pp. 26, 59). SAGE Publications, Inc.<https://doi.org/10.4135/9781506348803>
+
+7.  STEMBuddies. (2025). *Grades 9-12: Canada’s First Comprehensive Highschool Handbook* (pp. 10-12, 14-18).
+
+# 9 Appendix
+
+## 9.1 Survey questions
+
+Opening Statement:
+
+Welcome to the *STEMBuddies* survey! This short survey will help us to understand how *STEMBuddies* has impacted your interests and success in STEM subjects. Your feedback will help us improve the program to better support our current and future students. Your responses are completely confidential, and your honest input is important to us. Thank you for taking the time to share your thoughts!
+
+Question 1: What grade are you currently in?
+
+-   Grade 9
+
+-   Grade 10
+
+-   Grade 11
+
+-   Grade 12+
+
+Question 2: What type of school do you currently attend?
+
+-   Public School
+
+-   Private School
+
+-   Home School
+
+-   Faith-Based School
+
+-   Online School
+
+Question 3: What is your current overall average?
+
+-   90% and over
+
+-   80% - 89%
+
+-   70% - 79%
+
+-   60% - 69%
+
+-   50% - 59%
+
+-   Less than 50%
+
+Question 4: Do you currently attend high school in Canada?
+
+-   Yes
+
+-   No
+
+Question 5: Are you currently in any of the following programs? Please select all that apply.
+
+-   AP Program
+
+-   IB Program
+
+-   None of the Above
+
+Question 6: Please select all topics you are interested in from the list below.
+
+-   Biology
+
+-   Chemistry
+
+-   Computer Science
+
+-   Data Science/Statistics
+
+-   Environmental Sciences
+
+-   Mathematics
+
+-   Physics
+
+-   Psychology
+
+-   Sociology
+
+Question 7: What studyng technique(s) do you use? If your technique(s) are not listed, please select the "Other" option and briefly mention the one(s) that you use.
+
+-   Active recall
+
+-   Applying topics to everyday life (Feynman technique)
+
+-   Blurting/studying aloud
+
+-   Doing questions in a "test-like" environment
+
+-   Flashcards (ie: Anki, physical cards, Quizlet, etc.)
+
+-   Limiting distractions
+
+-   Past exam/test problems
+
+-   Studying in a location that allows you to be productive
+
+-   Studying with a partner or a group
+
+-   Taking small breaks (Pomodoro technique)
+
+-   Textbook or online practice problems
+
+-   Other: \_\_\_\_\_\_
+
+Question 8: After completing high school, which post-secondary option best fits what you wish to pursue?
+
+-   Apprenticeship
+
+-   College
+
+-   University
+
+-   Workforce
+
+-   Undecided
+
+Question 9: Do you participate in extracurricular activities? Please select all that apply.
+
+-   Community Service/Volunteering
+
+-   Competition Based School Club (ie: DECA, Competitive Sports, HOSA, Model UN, etc.)
+
+-   Hobbies
+
+-   Interest Based School Club (ie; Animation, Baking/Cooking, Recreational Sports, etc.)
+
+-   Leadership-Based School Club (ie: Peer Mentorship, Student Council, Tutoring, etc.)
+
+-   Part-Time Job
+
+-   Summer Programs (ie: Mentorship Program, Summer School, etc.)
+
+-   None of the Above
+
+Question 10: On a scale from 1-5, how much has STEMBuddies positively influenced your high school academic carrer?
+
+![](images/clipboard-858492352.png)
+
+Statement upon survey completion: Thank you for completing the survey. Your response has been recorded and will help us improve *STEMBuddies*. We appreciate your support!
+
+## 9.2 Simulated Survey Data
+
+Below is a `glimpse()` or `head()` of my simulated data. This is the un-cleaned/raw simulation data.
+
+```{r, echo=TRUE}
+head(sim_data)
+
+```
+
+## 
